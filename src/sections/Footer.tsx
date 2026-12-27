@@ -10,7 +10,6 @@ const fallbackCols: Record<string, { label: string; to: string }[]> = {
     { label: 'Blog', to: '/blog' },
     { label: 'Case Studies', to: '/case-studies' },
     { label: 'Integrations', to: '/integrations' },
-    { label: 'Pricing', to: '/#pricing' },
   ],
   footer_solutions: [
     { label: 'Ecommerce Brands', to: '/solutions/ecommerce-brands' },
@@ -58,7 +57,12 @@ export default function Footer() {
   const { data: settings } = useSiteSettings();
 
   const getCol = (key: string) => {
-    const dbLinks = (allNav || []).filter((n) => n.location === key && n.enabled);
+    const dbLinks = (allNav || []).filter((n) =>
+      n.location === key &&
+      n.enabled &&
+      n.label.trim().toLowerCase() !== 'pricing' &&
+      !n.href.toLowerCase().includes('#pricing')
+    );
     if (dbLinks.length > 0) return dbLinks.map((n) => ({ label: n.label, to: n.href }));
     return fallbackCols[key];
   };

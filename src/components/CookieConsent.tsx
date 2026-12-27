@@ -8,6 +8,26 @@ export default function CookieConsent() {
   const [showPrefs, setShowPrefs] = useState(false);
   const [analytics, setAnalytics] = useState(true);
   const [marketing, setMarketing] = useState(false);
+  const [footerTopVisible, setFooterTopVisible] = useState(false);
+
+  useEffect(() => {
+    const footerTop = document.querySelector('.rf-footer__top');
+    if (!footerTop || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterTopVisible(window.matchMedia('(max-width: 639px)').matches && entry.isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(footerTop);
+
+    const onResize = () => {
+      if (!window.matchMedia('(max-width: 639px)').matches) setFooterTopVisible(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
 
   useEffect(() => {
     const c = loadConsent();
@@ -27,11 +47,15 @@ export default function CookieConsent() {
   const acceptAll = () => { saveConsent({ analytics: true, marketing: true }); setVisible(false); };
   const savePrefs = () => { saveConsent({ analytics, marketing }); setVisible(false); };
   const rejectAll = () => { saveConsent({ analytics: false, marketing: false }); setVisible(false); };
+  const positionStyle = {
+    animation: 'rfSlideUp 260ms cubic-bezier(0.23,1,0.32,1)',
+    ...(footerTopVisible ? { bottom: 'calc(5.5rem + env(safe-area-inset-bottom))' } : {}),
+  };
 
   // Mobile collapsed pill
   if (!expanded) {
     return (
-      <div className="fixed bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-auto z-[150] sm:max-w-[420px]" style={{ animation: 'rfSlideUp 260ms cubic-bezier(0.23,1,0.32,1)' }}>
+      <div className="fixed bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-auto z-[150] sm:max-w-[420px] transition-[bottom] duration-200" style={positionStyle}>
         <div role="region" aria-label="Cookie preferences" aria-live="polite" className="sm:hidden flex items-center justify-between gap-4 rounded-3xl px-6 py-4 bg-black/80 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
           <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Intelligence Access</span>
           <div className="flex items-center gap-2">
@@ -50,7 +74,7 @@ export default function CookieConsent() {
   }
 
   return (
-    <div className="fixed bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-auto z-[150] sm:max-w-[420px]" style={{ animation: 'rfSlideUp 260ms cubic-bezier(0.23,1,0.32,1)' }}>
+    <div className="fixed bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-auto z-[150] sm:max-w-[420px] transition-[bottom] duration-200" style={positionStyle}>
       {renderFull()}
       <style>{`@keyframes rfSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }`}</style>
     </div>
