@@ -24,6 +24,7 @@ export type Database = {
           id: string
           meta: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -59,6 +60,7 @@ export type Database = {
           uploaded_by: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           name: string
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -139,6 +142,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -176,15 +180,16 @@ export type Database = {
       post_revisions: {
         Row: {
           author_id: string | null
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at: string
           id: string
           post_id: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at?: string
           id?: string
           post_id: string
@@ -192,7 +197,7 @@ export type Database = {
         }
         Update: {
           author_id?: string | null
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string
           id?: string
           post_id?: string
@@ -213,7 +218,7 @@ export type Database = {
           author_id: string | null
           canonical_url: string | null
           content_html: string
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at: string
           excerpt: string | null
           featured_image_alt: string | null
@@ -232,11 +237,12 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           canonical_url?: string | null
           content_html?: string
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string
           excerpt?: string | null
           featured_image_alt?: string | null
@@ -259,7 +265,7 @@ export type Database = {
           author_id?: string | null
           canonical_url?: string | null
           content_html?: string
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string
           excerpt?: string | null
           featured_image_alt?: string | null
@@ -289,6 +295,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -309,7 +316,7 @@ export type Database = {
       }
       section_templates: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           created_by: string | null
           id: string
@@ -317,8 +324,9 @@ export type Database = {
           thumbnail_url: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           id?: string
@@ -327,7 +335,7 @@ export type Database = {
           type: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           id?: string
@@ -355,6 +363,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           canonical_url?: string | null
           created_at?: string
@@ -399,8 +408,9 @@ export type Database = {
           entity_type: string
           id: string
           label: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           created_at?: string
@@ -408,7 +418,7 @@ export type Database = {
           entity_type: string
           id?: string
           label?: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
         }
         Update: {
           author_id?: string | null
@@ -417,13 +427,13 @@ export type Database = {
           entity_type?: string
           id?: string
           label?: string | null
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
         }
         Relationships: []
       }
       site_sections: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           enabled: boolean
           id: string
@@ -434,8 +444,9 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           enabled?: boolean
           id?: string
@@ -447,7 +458,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           enabled?: boolean
           id?: string
@@ -470,38 +481,39 @@ export type Database = {
       }
       site_settings: {
         Row: {
-          announcement: Json
-          brand: Json
-          contact: Json
+          announcement: NonNullable<Json>
+          brand: NonNullable<Json>
+          contact: NonNullable<Json>
           id: string
-          seo: Json
+          seo: NonNullable<Json>
           singleton: boolean
-          social: Json
-          theme: Json
+          social: NonNullable<Json>
+          theme: NonNullable<Json>
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          announcement?: Json
-          brand?: Json
-          contact?: Json
+          announcement?: NonNullable<Json>
+          brand?: NonNullable<Json>
+          contact?: NonNullable<Json>
           id?: string
-          seo?: Json
+          seo?: NonNullable<Json>
           singleton?: boolean
-          social?: Json
-          theme?: Json
+          social?: NonNullable<Json>
+          theme?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
-          announcement?: Json
-          brand?: Json
-          contact?: Json
+          announcement?: NonNullable<Json>
+          brand?: NonNullable<Json>
+          contact?: NonNullable<Json>
           id?: string
-          seo?: Json
+          seo?: NonNullable<Json>
           singleton?: boolean
-          social?: Json
-          theme?: Json
+          social?: NonNullable<Json>
+          theme?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
@@ -514,6 +526,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -544,7 +557,7 @@ export type Database = {
       increment_post_view: { Args: { _slug: string }; Returns: undefined }
       is_owner_or_admin: { Args: { _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
-      publish_due_posts: { Args: never; Returns: number }
+      publish_due_posts: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       app_role: "admin" | "editor" | "owner" | "content_manager" | "viewer"
@@ -565,12 +578,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -594,11 +607,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -619,11 +632,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -644,11 +657,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -661,11 +674,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
