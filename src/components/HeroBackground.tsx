@@ -1,6 +1,8 @@
 import desktopBg from '../assets/hero-bg-desktop.webp';
 import mobileBg from '../assets/hero-bg-mobile.webp';
 
+const highPriorityAttribute = { fetchpriority: 'high' } as const;
+
 /**
  * Cinematic hero background — responsive photographic asset with art-direction crops.
  * Desktop: 16:9 skyline landscape. Mobile: 9:16 portrait crop of laptop + skyline.
@@ -12,9 +14,9 @@ export default function HeroBackground() {
       <picture>
         <source media="(max-width: 767px)" srcSet={mobileBg} />
         <img
+          {...highPriorityAttribute}
           src={desktopBg}
           alt=""
-          fetchpriority="high"
           decoding="async"
           className="absolute inset-0 w-full h-full"
           style={{ objectFit: 'cover', objectPosition: 'center' }}
